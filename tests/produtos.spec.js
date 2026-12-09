@@ -37,9 +37,10 @@ test.describe('Produtos', () => {
   test('abre a página de detalhes de um produto', async ({ page }) => {
     await page.getByText('Sauce Labs Backpack').click();
 
+    // Espera a página de detalhes carregar antes de conferir o nome
     await expect(page).toHaveURL(/inventory-item\.html/);
-    await expect(page.getByTestId('inventory-item-name')).toHaveText('Sauce Labs Backpack');
     await expect(page.getByTestId('back-to-products')).toBeVisible();
+    await expect(page.getByTestId('inventory-item-name')).toHaveText('Sauce Labs Backpack');
   });
 });
 
@@ -64,7 +65,10 @@ test.describe('Carrinho', () => {
     await page.getByTestId('add-to-cart-sauce-labs-backpack').click();
     await page.getByTestId('shopping-cart-link').click();
 
+    // Espera a página do carrinho carregar e procura o item só dentro da lista do carrinho
     await expect(page).toHaveURL(/cart\.html/);
-    await expect(page.getByTestId('inventory-item-name')).toHaveText('Sauce Labs Backpack');
+    await expect(page.getByTestId('title')).toHaveText('Your Cart');
+    const carrinho = page.getByTestId('cart-list');
+    await expect(carrinho.getByTestId('inventory-item-name')).toHaveText('Sauce Labs Backpack');
   });
 });
