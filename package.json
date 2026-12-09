@@ -1,0 +1,17 @@
+{
+  "name": "testes-automatizados-saucedemo",
+  "version": "1.0.0",
+  "description": "Testes automatizados de ponta a ponta (E2E) no site Swag Labs (saucedemo.com) usando Playwright",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report"
+  },
+  "keywords": ["playwright", "testes", "e2e", "qa", "saucedemo"],
+  "author": "Diego",
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}
